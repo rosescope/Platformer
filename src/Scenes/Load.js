@@ -26,6 +26,12 @@ class Load extends Phaser.Scene {
         // The multiatlas was created using TexturePacker and the Kenny
         // Particle Pack asset pack.
         this.load.multiatlas("kenny-particles", "kenny-particles.json");
+
+        // Audio
+        this.load.audio("backgroundMusic", "background.ogg");
+        this.load.audio("playerShootSound", "impactMetal_light_002.ogg");
+        this.load.audio("playerDeathSound", "jingles_HIT13.ogg");
+        this.load.audio("powerPickupSound", "jingles_PIZZI09.ogg");
     }
 
     create() {
@@ -59,6 +65,31 @@ class Load extends Phaser.Scene {
             ],
         });
 
+        this.anims.create({
+            key: 'power-walk',
+            frames: [
+                { key: "platformer_characters", frame: "tile_0009.png" },
+                { key: "platformer_characters", frame: "tile_0010.png" }
+            ],
+            frameRate: 10,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'power-idle',
+            frames: [
+                { key: "platformer_characters", frame: "tile_0009.png" }
+            ],
+            frameRate: 10
+        });
+
+        this.anims.create({
+            key: 'power-jump',
+            frames: [
+                { key: "platformer_characters", frame: "tile_0010.png" }
+            ],
+            frameRate: 10
+        });
          // ...and pass to the next Scene
          this.scene.start("platformerScene");
     }
